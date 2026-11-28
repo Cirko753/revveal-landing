@@ -8,7 +8,7 @@
    post en moyenne, score = moyenne des deux rapports, seuils 85 % et 60 %,
    2 posts minimum de chaque cote. Si l'application change, ce fichier
    suit, sinon un meme createur donnerait deux chiffres differents.
-   Le repere -46 % est le chiffre du barometre beaute France. */
+   Le repere -35 % est le chiffre du barometre beaute France (remesure le 2026-11-27). */
 (() => {
   const root = document.getElementById('calc');
   if (!root) return;
@@ -24,8 +24,8 @@
     noBase: 'Les posts habituels n’ont pas de vues mesurables : impossible de comparer.',
     basis: (s, o) => `Calculé sur ${s} post${s > 1 ? 's' : ''} sponsorisé${s > 1 ? 's' : ''} et ${o} post${o > 1 ? 's' : ''} habituel${o > 1 ? 's' : ''}. Un indice, pas une garantie.`,
     bench: (d) => d >= 0
-      ? `Ce créateur perd <strong>${d} %</strong> d’engagement sur ses posts sponsorisés. Repère : <strong>46 %</strong> de perte en médiane chez les créateurs beauté français étudiés (22 créateurs, octobre 2026).`
-      : `Ce créateur <strong>gagne ${-d} %</strong> d’engagement sur ses posts sponsorisés. Repère : <strong>46 %</strong> de perte en médiane chez les créateurs beauté français étudiés (22 créateurs, octobre 2026).`,
+      ? `Ce créateur perd <strong>${d} %</strong> d’engagement sur ses posts sponsorisés. Repère : <strong>35 %</strong> de perte en médiane chez les créateurs beauté français étudiés (36 créateurs, novembre 2026).`
+      : `Ce créateur <strong>gagne ${-d} %</strong> d’engagement sur ses posts sponsorisés. Repère : <strong>35 %</strong> de perte en médiane chez les créateurs beauté français étudiés (36 créateurs, novembre 2026).`,
     verdicts: [
       ['Les posts sponsorisés font mieux', 'Ses posts payés dépassent ses posts habituels : le sponsoring ne le pénalise pas.'],
       ['Les posts sponsorisés tiennent', 'Il garde presque toute sa portée et son engagement habituels quand le post est payé.'],
@@ -43,8 +43,8 @@
     noBase: 'The organic posts have no measurable views: nothing to compare against.',
     basis: (s, o) => `Based on ${s} sponsored post${s > 1 ? 's' : ''} and ${o} organic post${o > 1 ? 's' : ''}. An indication, not a guarantee.`,
     bench: (d) => d >= 0
-      ? `This creator loses <strong>${d}%</strong> engagement on sponsored posts. Benchmark: a <strong>46%</strong> median drop among the French beauty creators we studied (22 creators, October 2026).`
-      : `This creator <strong>gains ${-d}%</strong> engagement on sponsored posts. Benchmark: a <strong>46%</strong> median drop among the French beauty creators we studied (22 creators, October 2026).`,
+      ? `This creator loses <strong>${d}%</strong> engagement on sponsored posts. Benchmark: a <strong>35%</strong> median drop among the French beauty creators we studied (36 creators, November 2026).`
+      : `This creator <strong>gains ${-d}%</strong> engagement on sponsored posts. Benchmark: a <strong>35%</strong> median drop among the French beauty creators we studied (36 creators, November 2026).`,
     verdicts: [
       ['Sponsored posts outperform', 'Paid posts do better than this creator’s organic ones: sponsoring is no handicap here.'],
       ['Sponsored posts hold up', 'They keep nearly all of this creator’s usual reach and engagement when the post is paid.'],

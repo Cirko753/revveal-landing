@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Free TikTok engagement rate calculator — Revveal</title>
+  <meta name="description" content="Work out a TikTok creator's engagement rate for free, no sign-up: per view and per follower, benchmarked against French beauty creators of the same size." />
+  <meta name="theme-color" content="#1e2029" />
+
+  <meta property="og:title" content="Free TikTok engagement rate calculator" />
+  <meta property="og:description" content="A TikTok creator's engagement rate, per view and per follower, benchmarked against French beauty creators of the same size. Free, no sign-up, nothing is sent." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.revveal.net/tiktok-engagement-rate-calculator" />
+  <meta property="og:site_name" content="Revveal" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:locale:alternate" content="fr_FR" />
+  <meta property="og:image" content="https://www.revveal.net/og-cover.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Revveal — an engagement rate nobody paid for tells you nothing." />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="canonical" href="https://www.revveal.net/tiktok-engagement-rate-calculator" />
+  <link rel="alternate" hreflang="en" href="https://www.revveal.net/tiktok-engagement-rate-calculator" />
+  <link rel="alternate" hreflang="fr" href="https://www.revveal.net/fr/calculateur-taux-engagement-tiktok" />
+  <link rel="alternate" hreflang="x-default" href="https://www.revveal.net/tiktok-engagement-rate-calculator" />
+
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script>document.documentElement.classList.add('js');</script>
+
+  <!-- Miroir de fr/calculateur-taux-engagement-tiktok.html (2026-11-28, mot
+       « calculateur taux d'engagement tiktok » : 210 recherches/mois en France,
+       difficulte 15, et « calculateur taux d'engagement » 880). Meme outil que
+       la page des reperes (engagement.js, BENCH) : les chiffres de cette page
+       viennent de la meme etude et changent avec elle. Le chiffre sponsorise
+       (-35 %, plus d'un sur quatre) est celui du barometre remesure le
+       2026-11-27. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "TikTok engagement rate calculator",
+        "url": "https://www.revveal.net/tiktok-engagement-rate-calculator",
+        "inLanguage": "en",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "EUR"
+        },
+        "description": "Work out a TikTok creator's engagement rate for free, no sign-up: per view and per follower, benchmarked against French beauty creators of the same size.",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Revveal",
+          "url": "https://www.revveal.net/"
+        },
+        "datePublished": "2026-11-28",
+        "dateModified": "2026-11-28"
+      },
+      {
+        "@type": "FAQPage",
+        "inLanguage": "en",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do you calculate a TikTok account's engagement rate?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "For each video: (likes + comments + shares + saves) ÷ views × 100. Average it over 3 to 5 recent videos, leaving out sponsored ones, which often do worse."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Should you divide by views or by followers?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "By views. On TikTok, a video is mostly shown to people who don't follow the creator: dividing by followers mostly measures reach. Dividing by views measures how the people who saw the video reacted."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is a good engagement rate on TikTok?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Among French beauty creators, the median per view is 4.9% from 1,000 to 10,000 followers, 6.3% from 10,000 to 100,000, and 9.3% above that. Above the median for their size, a creator is good; in the top quarter, very good."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are my numbers saved anywhere?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The calculation runs in your browser: nothing you type is sent or stored."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the engagement rate drop on sponsored posts?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Usually, yes: by 35% at the median among French beauty creators who post sponsored content. But more than one in four does as well as on organic posts."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <link rel="stylesheet" href="./base.css" />
+  <link rel="stylesheet" href="./index.css" />
+  <link rel="stylesheet" href="./pricing.css" />
+  <link rel="stylesheet" href="./legal.css" />
+  <link rel="stylesheet" href="./calculator.css" />
+  <link rel="stylesheet" href="./insights.css" />
+</head>
+
+<body>
+
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+  <symbol id="i-logo" viewBox="0 0 32 32">
+    <path fill="currentColor" fill-rule="evenodd"
+          d="M1.5 4.5 H9.5 L16 16.2 L22.5 4.5 H30.5 L16 30 Z M11.6 4.5 H20.4 L16 12.4 Z"/>
+  </symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 12h13" /><path d="M13 6.5 18.5 12 13 17.5" />
+  </symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="5" y="10.5" width="14" height="9.5" rx="2" /><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" />
+  </symbol>
+</svg>
+
+
+<!-- ══ NAVIGATION ══════════════════════════════════════════ -->
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="./" class="brand" aria-label="Revveal, back to home">
+      <svg class="brand-mark" aria-hidden="true"><use href="#i-logo" /></svg>
+      <span class="brand-name">Re<i>vv</i>eal</span>
+    </a>
+
+    <nav>
+      <ul class="nav-links">
+        <li><a href="./#difference">Why Revveal</a></li>
+        <li><a href="./#analysis">The analysis</a></li>
+        <li><a href="./#how">How it works</a></li>
+        <li><a href="./pricing">Pricing</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav-end">
+      <a href="./pricing" class="nav-short">Pricing</a>
+      <details class="lang">
+        <summary aria-label="Language : English">
+          <svg class="lang-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a15 15 0 0 1 0 18a15 15 0 0 1 0-18Z"/></svg>
+          <span>EN</span>
+          <svg class="lang-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 7 7 7-7"/></svg>
+        </summary>
+        <ul class="lang-menu">
+          <li><a href="./tiktok-engagement-rate-calculator" hreflang="en" lang="en" aria-current="true">English</a></li>
+          <li><a href="./fr/calculateur-taux-engagement-tiktok" hreflang="fr" lang="fr">Français</a></li>
+        </ul>
+      </details>
+      <a href="mailto:contact@revveal.net" class="nav-mail">Contact</a>
+      <a href="https://app.revveal.net" class="btn btn--primary btn--sm">Start free</a>
+    </div>
+  </div>
+</header>
+
+
+<main>
+
+  <!-- ══ THE CALCULATOR ════════════════════════════════════ -->
+  <section class="section page-top">
+    <div class="wrap">
+      <header class="section-head baro-head">
+        <span class="eyebrow">Free tool · no sign-up</span>
+        <h1>TikTok engagement rate calculator</h1>
+        <p class="lede">
+          Take the numbers from a few of a creator's recent videos: you get
+          their engagement rate per view and per follower, and where they stand
+          among French beauty creators of the same size.
+        </p>
+      </header>
+
+      <div class="calc" id="eng">
+
+        <div class="calc-form">
+          <div class="calc-tools">
+            <button type="button" class="btn btn--ghost btn--sm" data-example>Fill in an example</button>
+            <button type="button" class="btn btn--quiet btn--sm" data-clear>Clear all</button>
+            <p>The example is made up.</p>
+          </div>
+
+          <div class="eng-followers">
+            <label for="eng-followers">Creator's followers</label>
+            <input id="eng-followers" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="e.g. 48K" data-followers />
+          </div>
+
+          <div class="calc-group" data-group="posts">
+            <h2>Recent videos</h2>
+            <p class="calc-hint">Their latest non-sponsored videos, ideally 3 to 5. Views show on the profile thumbnail, the rest in the video's icon column. Type "12.3K" as is.</p>
+            <div class="calc-scroll">
+              <table class="calc-table"><thead><tr></tr></thead><tbody></tbody></table>
+            </div>
+            <div class="calc-rows">
+              <button type="button" data-add>+ Add a video</button>
+              <button type="button" data-remove>Remove the last one</button>
+            </div>
+          </div>
+
+          <p class="calc-private">
+            <svg aria-hidden="true" width="14" height="14"><use href="#i-lock" /></svg>
+            Everything is calculated in your browser: no number is sent anywhere.
+          </p>
+          <noscript><p class="calc-hint">The calculator needs JavaScript.</p></noscript>
+        </div>
+
+        <aside class="calc-result">
+          <div class="panel">
+            <div class="panel-head">
+              <strong>Result</strong>
+              <span class="tag">Engagement per view</span>
+            </div>
+            <div data-result aria-live="polite"></div>
+          </div>
+
+          <div class="calc-next">
+            <p>
+              This rate mixes all their videos. It doesn't tell you what their
+              audience does when the post is paid. Revveal measures it for
+              every creator in your niche.
+            </p>
+            <a href="https://app.revveal.net" class="btn btn--primary btn--block">
+              Try it on your niche
+              <svg aria-hidden="true" class="arrow" width="16" height="16"><use href="#i-arrow" /></svg>
+            </a>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══ THE CALCULATION ═══════════════════════════════════ -->
+  <section class="band" id="calculation">
+    <div class="wrap">
+      <div class="finding">
+        <div class="reveal">
+          <span class="eyebrow">The calculation</span>
+          <h2>How the TikTok engagement rate is calculated.</h2>
+          <p>
+            For each video: (likes + comments + shares + saves) ÷ views × 100.
+            Then the average over several recent videos. Saves count: on
+            TikTok, keeping a video for later is as strong a sign of interest
+            as a like.
+          </p>
+          <p>
+            Many tools divide by followers rather than views. On TikTok, that
+            changes everything: a video is mostly shown to people who don't
+            follow the creator. Per view, big accounts engage more; per
+            follower, it's the other way round. The calculator gives both, and
+            benchmarks the per-view one.
+          </p>
+          <p class="takeaway">Before comparing two rates, check what they divide by: views or followers.</p>
+        </div>
+
+        <div class="bars-card reveal">
+          <p class="panel-gap-title">Engagement per view (median, French beauty creators)</p>
+          <div class="gaprow"><span class="gaprow-label">1K – 10K followers</span><span class="gaprow-track"><i style="width:39%"></i></span><span class="gaprow-val">4.9%</span></div>
+          <div class="gaprow"><span class="gaprow-label">10K – 100K</span><span class="gaprow-track"><i style="width:50%"></i></span><span class="gaprow-val">6.3%</span></div>
+          <div class="gaprow"><span class="gaprow-label">100K and up</span><span class="gaprow-track"><i style="width:74%"></i></span><span class="gaprow-val">9.3%</span></div>
+
+          <p class="panel-gap-title" style="margin-top:1.6rem">Engagement per follower (median)</p>
+          <div class="gaprow gaprow--muted"><span class="gaprow-label">1K – 10K followers</span><span class="gaprow-track"><i style="width:37%"></i></span><span class="gaprow-val">4.7%</span></div>
+          <div class="gaprow gaprow--muted"><span class="gaprow-label">10K – 100K</span><span class="gaprow-track"><i style="width:12%"></i></span><span class="gaprow-val">1.5%</span></div>
+          <div class="gaprow gaprow--muted"><span class="gaprow-label">100K and up</span><span class="gaprow-track"><i style="width:9%"></i></span><span class="gaprow-val">1.1%</span></div>
+          <p class="bars-note">Both charts share one scale. Details and method on the <a href="./tiktok-engagement-rate-beauty" style="color:var(--accent-soft)">engagement benchmarks</a> page.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══ THE BENCHMARKS ════════════════════════════════════ -->
+  <section class="section" id="benchmarks">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <span class="eyebrow">The benchmarks</span>
+        <h2>What is a good engagement rate on TikTok?</h2>
+        <p class="lede">
+          It depends on the size of the account. Median per view, measured on
+          the recent non-sponsored videos of French beauty creators:
+        </p>
+      </header>
+
+      <div class="niche-stats reveal">
+        <div class="niche-stat">
+          <span class="niche-val">4.9%</span>
+          <p>from 1,000 to 10,000 followers</p>
+        </div>
+        <div class="niche-stat">
+          <span class="niche-val">6.3%</span>
+          <p>from 10,000 to 100,000 followers</p>
+        </div>
+        <div class="niche-stat">
+          <span class="niche-val">9.3%</span>
+          <p>above 100,000 followers</p>
+        </div>
+      </div>
+      <p class="niche-note reveal">
+        Above the median for their size, a creator is good; in the top
+        quarter, very good. The full grid (low, average, good, very good) is on
+        the <a href="./tiktok-engagement-rate-beauty" class="niche-link">engagement benchmarks</a> page.
+      </p>
+    </div>
+  </section>
+
+
+  <!-- ══ WHAT THE RATE DOESN'T SAY ═════════════════════════ -->
+  <section class="band" id="sponsored">
+    <div class="wrap">
+      <div class="finding">
+        <div class="reveal">
+          <span class="eyebrow">What the rate doesn't say</span>
+          <h2>A good rate tells you nothing about what happens when you pay.</h2>
+          <p>
+            The engagement rate mixes all of a creator's videos, and their best
+            ones are nearly always organic. On their paid posts, the audience
+            often reacts far less.
+          </p>
+          <p>
+            Among French beauty creators who post sponsored content, engagement
+            drops by 35% at the median on paid posts. Yet more than one in four
+            does as well as on organic posts: the average doesn't tell you
+            who.
+          </p>
+          <p class="takeaway">Compare their sponsored posts with their usual ones before you sign.</p>
+          <p>
+            <a href="./sponsored-gap-calculator" class="btn btn--ghost btn--sm">
+              Work out the sponsored gap
+              <svg aria-hidden="true" class="arrow" width="16" height="16"><use href="#i-arrow" /></svg>
+            </a>
+          </p>
+        </div>
+
+        <div class="bars-card reveal">
+          <p class="panel-gap-title">Engagement per post, creators who post sponsored content (median)</p>
+          <div class="gaprow"><span class="gaprow-label">Organic posts</span><span class="gaprow-track"><i style="width:100%"></i></span><span class="gaprow-val">9.4%</span></div>
+          <div class="gaprow gaprow--paid"><span class="gaprow-label">Sponsored posts</span><span class="gaprow-track"><i style="width:58%"></i></span><span class="gaprow-val">5.5%</span></div>
+          <p class="bars-note">French beauty creators, November 2026. Details in the <a href="./tiktok-beauty-barometer-france" style="color:var(--accent-soft)">TikTok beauty barometer</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══ QUESTIONS ═════════════════════════════════════════ -->
+  <section class="section" id="faq">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <span class="eyebrow">Questions</span>
+        <h2>Calculating a TikTok engagement rate, plainly.</h2>
+      </header>
+
+      <div class="faq reveal">
+
+        <details class="qa">
+          <summary>How do you calculate a TikTok account's engagement rate?</summary>
+          <div class="qa-body">
+            <p>
+              For each video: (likes + comments + shares + saves) ÷ views × 100.
+              Average it over 3 to 5 recent videos, leaving out sponsored ones,
+              which often do worse. The calculator on this page does it for
+              you.
+            </p>
+          </div>
+        </details>
+
+        <details class="qa">
+          <summary>Should you divide by views or by followers?</summary>
+          <div class="qa-body">
+            <p>
+              By views. On TikTok, a video is mostly shown to people who don't
+              follow the creator: dividing by followers mostly measures reach.
+              Dividing by views measures how the people who saw the video
+              reacted, which is what a brand cares about. The calculator still
+              shows the per-follower rate, to compare with other tools.
+            </p>
+          </div>
+        </details>
+
+        <details class="qa">
+          <summary>What is a good engagement rate on TikTok?</summary>
+          <div class="qa-body">
+            <p>
+              Among French beauty creators, the median per view is 4.9% from
+              1,000 to 10,000 followers, 6.3% from 10,000 to 100,000, and 9.3%
+              above that. Above the median for their size, a creator is good;
+              in the top quarter, very good.
+            </p>
+          </div>
+        </details>
+
+        <details class="qa">
+          <summary>Are my numbers saved anywhere?</summary>
+          <div class="qa-body">
+            <p>
+              No. The calculation runs in your browser: nothing you type is
+              sent or stored.
+            </p>
+          </div>
+        </details>
+
+        <details class="qa">
+          <summary>Does the engagement rate drop on sponsored posts?</summary>
+          <div class="qa-body">
+            <p>
+              Usually, yes: by 35% at the median among French beauty creators
+              who post sponsored content. But more than one in four does as
+              well as on organic posts. The
+              <a href="./sponsored-gap-calculator">gap calculator</a> measures
+              the difference for one creator.
+            </p>
+          </div>
+        </details>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══ CLOSING ═══════════════════════════════════════════ -->
+  <section class="closing">
+    <div class="wrap">
+      <div class="closing-card reveal">
+        <span class="eyebrow">Your niche</span>
+        <h2>The engagement rate of every creator in your niche, sponsored posts included.</h2>
+        <p>
+          Describe your brand: Revveal finds the TikTok creators in your niche,
+          compares their engagement with creators of their size and measures
+          what it becomes when the post is sponsored. The trial is free, no
+          card needed.
+        </p>
+        <a href="https://app.revveal.net" class="btn btn--primary btn--lg">
+          Get started
+          <svg aria-hidden="true" class="arrow" width="16" height="16"><use href="#i-arrow" /></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+
+<!-- ══ FOOTER ══════════════════════════════════════════════ -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="./" class="brand" aria-label="Revveal, back to home">
+          <svg class="brand-mark" aria-hidden="true"><use href="#i-logo" /></svg>
+          <span class="brand-name">Re<i>vv</i>eal</span>
+        </a>
+        <p>TikTok creator analytics for beauty brands. One payment, one campaign, no subscription.</p>
+      </div>
+
+      <div class="footer-col">
+        <p class="footer-title">Product</p>
+        <ul>
+          <li><a href="./#difference">Why Revveal</a></li>
+          <li><a href="./#analysis">The analysis</a></li>
+          <li><a href="./pricing">Pricing</a></li>
+          <li><a href="./sponsored-gap-calculator">Gap calculator</a></li>
+          <li><a href="./tiktok-engagement-rate-calculator">Engagement calculator</a></li>
+          <li><a href="./tiktok-beauty-barometer-france">Beauty barometer</a></li>
+          <li><a href="./tiktok-engagement-rate-beauty">Engagement benchmarks</a></li>
+          <li><a href="./methodology">Methodology</a></li>
+          <li><a href="./heepsy-alternative">Heepsy alternative</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <p class="footer-title">Legal</p>
+        <ul>
+          <li><a href="./terms">Terms of Service</a></li>
+          <li><a href="./privacy">Privacy Policy</a></li>
+          <li><a href="./privacy#creators">Creator removal</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <p class="footer-title">Contact</p>
+        <ul>
+          <li><a href="mailto:contact@revveal.net">contact@revveal.net</a></li>
+          <li><a href="https://app.revveal.net">Sign in</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-base">
+      <span>© <span id="year">2026</span> Revveal · Arthur Werts, sole trader (EI) · SIREN 106 106 206 · 13 rue de Clamart, 92100 Boulogne-Billancourt, France</span>
+      <span class="mono">revveal.net</span>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('is-scrolled', window.scrollY > 8);
+  onScroll();
+  addEventListener('scroll', onScroll, { passive: true });
+
+  const io = new IntersectionObserver((entries, obs) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('is-visible');
+      obs.unobserve(e.target);
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+<script src="./engagement.js" defer></script>
+<script src="./lang.js" defer></script>
+
+</body>
+</html>

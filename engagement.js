@@ -7,7 +7,9 @@
    Memes definitions que les reperes publies sur la page, qui sont ceux de
    l'application : engagement d'un post = (j'aime + commentaires + partages
    + enregistrements) / vues, puis moyenne des posts ; vues rapportees aux
-   abonnes = mediane des vues par post / abonnes.
+   abonnes = mediane des vues par post / abonnes ; engagement par abonne
+   (affiche seulement, la methode d'autres outils) = interactions moyennes
+   par post / abonnes.
 
    BENCH reprend EXACTEMENT les chiffres de la page (etude du 2026-10-12 :
    createurs beaute francais tires au hasard, publications recentes, posts
@@ -51,6 +53,7 @@
     noFollowers: 'Ajoutez son nombre d’abonnés pour le comparer aux créateurs beauté français de sa taille.',
     tooSmall: 'Nos repères commencent à 1 000 abonnés : pas de comparaison en dessous.',
     reach: (x, b) => `Ses vues par post représentent <strong>${whole(x)}</strong> de ses abonnés (médiane). Repère de sa tranche : ${whole(b.reach)}.`,
+    perFollower: (x) => `Rapporté aux abonnés, comme le calculent d’autres outils : <strong>${pct(x)}</strong> par post. Sur TikTok, ce chiffre mesure surtout la portée.`,
     basis: 'Prenez des posts récents, non sponsorisés : les repères les excluent. Un indice, pas une garantie.',
   } : {
     views: 'Views', likes: 'Likes', comments: 'Comments', shares: 'Shares', saves: 'Saves',
@@ -69,6 +72,7 @@
     noFollowers: 'Add their follower count to compare them with French beauty creators of the same size.',
     tooSmall: 'Our benchmarks start at 1,000 followers: no comparison below that.',
     reach: (x, b) => `Their views per post equal <strong>${whole(x)}</strong> of their followers (median). Benchmark for the size: ${whole(b.reach)}.`,
+    perFollower: (x) => `Divided by followers, as some other tools do it: <strong>${pct(x)}</strong> per post. On TikTok, this mostly measures reach.`,
     basis: 'Use recent, non-sponsored posts: the benchmarks leave sponsored ones out. An indication, not a guarantee.',
   };
 
@@ -152,7 +156,7 @@
       // compteurs vides valent 0 (meme regle que calculator.js).
       if (bad || !(v.views > 0) || v.likes == null) return;
       const inter = (v.likes || 0) + (v.comments || 0) + (v.shares || 0) + (v.saves || 0);
-      posts.push({ views: v.views, eng: (inter / v.views) * 100 });
+      posts.push({ views: v.views, inter, eng: (inter / v.views) * 100 });
     });
     return posts;
   }
@@ -191,6 +195,12 @@
         <p class="calc-bench">${T.bench(tier)}</p>`;
       const reach = (median(posts.map((p) => p.views)) / followers) * 100;
       html += `<p class="calc-bench">${T.reach(reach, tier)}</p>`;
+    }
+    // Par abonne : la methode d'autres outils, affichee pour comparer, jamais
+    // utilisee pour le verdict (les reperes sont par vue).
+    if (known) {
+      const perFollower = (posts.reduce((t, p) => t + p.inter, 0) / posts.length / followers) * 100;
+      html += `<p class="calc-bench">${T.perFollower(perFollower)}</p>`;
     }
     html += `<p class="calc-basis">${T.basis}</p>`;
     out.innerHTML = html;
