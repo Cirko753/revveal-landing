@@ -1,0 +1,3 @@
+# Le hook de commit est lu par sh : il doit garder des fins de ligne Unix,
+# sinon « #!/bin/sh » devient « #!/bin/sh\r » et le hook ne se lance plus.
+.githooks/* text eol=lf

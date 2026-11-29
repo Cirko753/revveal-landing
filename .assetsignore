@@ -3,9 +3,13 @@
 # liste ici devient une page publique.
 .git
 .gitignore
+.gitattributes
 .assetsignore
 .wrangler
 .dev.vars*
 wrangler.jsonc
 node_modules
 README.md
+# Outils de travail (verification SEO, check-list, hook de commit) : jamais publies.
+outils
+.githooks

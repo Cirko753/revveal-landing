@@ -1,0 +1,10 @@
+#!/bin/sh
+# Avant chaque commit : vérification SEO des pages modifiées (outils/seo-check.mjs).
+# Une ERREUR bloque le commit ; les avertissements s'affichent seulement.
+# Ce dossier est activé une fois pour toutes sur le poste par :
+#   git config core.hooksPath .githooks
+if ! command -v node >/dev/null 2>&1; then
+  echo "Vérification SEO sautée : Node introuvable sur ce poste."
+  exit 0
+fi
+exec node outils/seo-check.mjs --staged
