@@ -57,7 +57,9 @@ le dépôt de l'app : `.agents/seo/plan-seo.md`.
 - [ ] **Données structurées** : `Article` pour un guide, `WebApplication` pour un
       calculateur, `ItemList` pour une liste, `FAQPage` si la page a une FAQ,
       `Dataset` pour une page de chiffres (baromètre, repères), avec
-      `datePublished` et `dateModified`. Jamais de note ni d'avis inventés.
+      `datePublished` et `dateModified`. Auteur : `Revveal` (Organization),
+      jamais un nom de personne (décision d'Arthur du 29/11/2026). Jamais de
+      note ni d'avis inventés.
 - [ ] **Fil d'Ariane** (`BreadcrumbList`, bloc à part dans le `<head>`) :
       Revveal → la page, ou Revveal → page parente → la page pour une archive.
       Copier le bloc d'une page voisine et changer le nom et l'adresse.
