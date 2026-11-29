@@ -43,7 +43,9 @@ le dépôt de l'app : `.agents/seo/plan-seo.md`.
 - [ ] **Un seul H1**, qui reprend le mot-clé. Les **H2** reprennent les questions
       trouvées en 1, avec leurs mots.
 - [ ] **Sommaire** en haut de tout guide de plus de ~1 200 mots :
-      `<nav aria-label="Sommaire">` avec des liens vers les `id` des H2.
+      `<nav class="page-toc" aria-label="Sommaire">` (styles dans
+      `insights.css`, modèle sur `fr/taux-engagement-tiktok-beaute.html`) avec
+      des liens vers les `id` des sections ; `Contents` sur une page anglaise.
 - [ ] **Images** : un `alt` qui décrit l'image avec le mot-clé, `width` et
       `height`, un nom de fichier parlant (`ecart-sponsorise-beaute.png`, pas
       `img1.png`).
@@ -54,7 +56,11 @@ le dépôt de l'app : `.agents/seo/plan-seo.md`.
       suffit pas).
 - [ ] **Données structurées** : `Article` pour un guide, `WebApplication` pour un
       calculateur, `ItemList` pour une liste, `FAQPage` si la page a une FAQ,
-      avec `datePublished` et `dateModified`. Jamais de note ni d'avis inventés.
+      `Dataset` pour une page de chiffres (baromètre, repères), avec
+      `datePublished` et `dateModified`. Jamais de note ni d'avis inventés.
+- [ ] **Fil d'Ariane** (`BreadcrumbList`, bloc à part dans le `<head>`) :
+      Revveal → la page, ou Revveal → page parente → la page pour une archive.
+      Copier le bloc d'une page voisine et changer le nom et l'adresse.
 - [ ] **Comparatif** avec un concurrent : seulement des faits vérifiables, datés,
       avec leur source, rien de dénigrant (c'est puni par la loi).
 - [ ] **Nos règles** :
@@ -71,9 +77,10 @@ le dépôt de l'app : `.agents/seo/plan-seo.md`.
 Le hook `.githooks/pre-commit` lance `node outils/seo-check.mjs --staged` sur les
 pages du commit. Il vérifie : titre, description, H1, adresse canonique sans
 `.html`, langue, balises de partage, `alt` des images, données structurées
-lisibles, liens cassés ou en `.html`, liens « cliquez ici », page orpheline,
-liens dans le texte des autres pages, sommaire des longs guides, présence dans
-le sitemap, langues réciproques, cohérence des dates.
+lisibles, fil d'Ariane, liens cassés ou en `.html`, liens « cliquez ici », page
+orpheline, liens dans le texte des autres pages (tout ce qui est dans `<main>`,
+menus exclus), sommaire des longs guides, présence dans le sitemap, langues
+réciproques, cohérence des dates.
 **Une ERREUR bloque le commit** ; les avertissements s'affichent seulement.
 
 À faire à la main, le script le rappelle s'il manque quelque chose :

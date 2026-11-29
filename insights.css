@@ -213,3 +213,31 @@
 .bench-grid td { white-space: nowrap; }
 .bench-grid td:first-child { white-space: normal; }
 .bench-wrap > .bench-grid, .bench-wrap > .bars-note { max-width: 54rem; }
+
+/* Sommaire des guides longs (repères d'engagement, top 30) : une rangée de
+   pastilles sous l'en-tête, comme le sommaire des pages légales sur mobile.
+   Il aide le lecteur à sauter à la réponse, et Google peut en tirer des
+   liens directs vers les sections. */
+.page-toc { margin-top: 2.25rem; }
+.page-toc-title {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  margin-bottom: 0.8rem;
+}
+.page-toc ol { list-style: none; display: flex; flex-wrap: wrap; gap: 0.45rem; }
+.page-toc a {
+  display: inline-block;
+  border: 1px solid var(--line);
+  border-radius: 100px;
+  padding: 0.3rem 0.8rem;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--text-2);
+  text-decoration: none;
+  transition: color 0.18s ease, border-color 0.18s ease;
+}
+.page-toc a:hover { color: var(--text); border-color: var(--accent-line); }

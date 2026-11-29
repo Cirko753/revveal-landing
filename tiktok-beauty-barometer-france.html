@@ -39,14 +39,32 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "TikTok Beauty Barometer France — November 2026",
-    "inLanguage": "en",
-    "datePublished": "2026-10-29",
-    "dateModified": "2026-11-28",
-    "author": { "@type": "Organization", "name": "Revveal", "url": "https://www.revveal.net/" },
-    "publisher": { "@type": "Organization", "name": "Revveal", "logo": { "@type": "ImageObject", "url": "https://www.revveal.net/logo-512.png" } },
-    "mainEntityOfPage": "https://www.revveal.net/tiktok-beauty-barometer-france"
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "TikTok Beauty Barometer France — November 2026",
+        "inLanguage": "en",
+        "datePublished": "2026-10-29",
+        "dateModified": "2026-11-29",
+        "author": { "@type": "Organization", "name": "Revveal", "url": "https://www.revveal.net/" },
+        "publisher": { "@type": "Organization", "name": "Revveal", "logo": { "@type": "ImageObject", "url": "https://www.revveal.net/logo-512.png" } },
+        "mainEntityOfPage": "https://www.revveal.net/tiktok-beauty-barometer-france"
+      },
+      {
+        "@type": "Dataset",
+        "name": "TikTok Beauty Barometer France: sponsored posts against organic posts",
+        "description": "What happens to the views and engagement of TikTok beauty creators in France when the post is sponsored, November 2026 edition: median engagement and views of sponsored and organic posts, share of creators who lose more than half of their engagement or do as well on sponsored posts, share of creators who publish sponsored content, legal disclosures used in captions.",
+        "url": "https://www.revveal.net/tiktok-beauty-barometer-france",
+        "inLanguage": "en",
+        "isAccessibleForFree": true,
+        "creator": { "@type": "Organization", "name": "Revveal", "url": "https://www.revveal.net/" },
+        "spatialCoverage": { "@type": "Place", "name": "France" },
+        "temporalCoverage": "2025-01/2026-11",
+        "keywords": ["TikTok", "beauty influencer marketing", "sponsored posts", "engagement rate", "France"],
+        "variableMeasured": ["Engagement per post, sponsored and organic (median)", "Views per post, sponsored and organic (median)", "Sponsored gap score", "Share of creators publishing sponsored content", "Legal disclosures in sponsored post captions"],
+        "measurementTechnique": "For each creator, a comparison of their recent sponsored posts, spotted from their captions, with their organic posts from the same period."
+      }
+    ]
   }
   </script>
 
@@ -54,6 +72,17 @@
   <link rel="stylesheet" href="./index.css" />
   <link rel="stylesheet" href="./pricing.css" />
   <link rel="stylesheet" href="./insights.css" />
+  <!-- Fil d'Ariane pour Google : garder les noms et adresses alignés sur les pages. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Revveal", "item": "https://www.revveal.net/" },
+      { "@type": "ListItem", "position": 2, "name": "TikTok beauty barometer France", "item": "https://www.revveal.net/tiktok-beauty-barometer-france" }
+    ]
+  }
+  </script>
 </head>
 
 <body>
@@ -214,7 +243,7 @@
           <p class="panel-gap-title" style="margin-top:1.6rem">Creators whose engagement…</p>
           <div class="gaprow gaprow--paid"><span class="gaprow-label">drops</span><span class="gaprow-track"><i style="width:94%"></i></span><span class="gaprow-val">34 / 36</span></div>
           <div class="gaprow gaprow--paid"><span class="gaprow-label">drops by over half</span><span class="gaprow-track"><i style="width:33%"></i></span><span class="gaprow-val">12 / 36</span></div>
-          <p class="bars-note">A post's engagement = (likes + comments + shares + saves) ÷ views.</p>
+          <p class="bars-note">A post's engagement = (likes + comments + shares + saves) ÷ views. Typical rates by account size: <a href="./tiktok-engagement-rate-beauty" style="color:var(--accent-soft)">beauty engagement benchmarks</a>.</p>
         </div>
       </div>
     </div>
@@ -299,7 +328,7 @@
       <ul class="lessons">
         <li class="reveal">
           <h3>Don't judge on the overall rate</h3>
-          <p>For most creators, it contains no paid post at all. It describes their audience when they speak for themselves.</p>
+          <p>For most creators, it contains no paid post at all. It describes their audience when they speak for themselves. The <a href="./tiktok-engagement-rate-calculator" style="color:var(--accent-soft)">TikTok engagement rate calculator</a> gives it in a minute; don't stop there.</p>
         </li>
         <li class="reveal">
           <h3>Look at their sponsored posts</h3>

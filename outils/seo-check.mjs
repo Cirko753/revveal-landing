@@ -119,15 +119,17 @@ function typesIn(node, out = new Set()) {
   return out;
 }
 
-function findArticles(node, out = []) {
-  if (Array.isArray(node)) node.forEach((n) => findArticles(n, out));
+function findTyped(node, test, out = []) {
+  if (Array.isArray(node)) node.forEach((n) => findTyped(n, test, out));
   else if (node && typeof node === "object") {
     const t = [].concat(node["@type"] ?? []);
-    if (t.some((x) => /Article$/.test(x))) out.push(node);
-    Object.values(node).forEach((v) => findArticles(v, out));
+    if (t.some(test)) out.push(node);
+    Object.values(node).forEach((v) => findTyped(v, test, out));
   }
   return out;
 }
+const findArticles = (node) => findTyped(node, (x) => /Article$/.test(x));
+const findCrumbs = (node) => findTyped(node, (x) => x === "BreadcrumbList");
 
 // --------------------------------------------------------------- sitemap
 
@@ -160,10 +162,14 @@ function analyse(file) {
   const visible = html.replace(/<script\b[\s\S]*?<\/script>/gi, " ").replace(/<style\b[\s\S]*?<\/style>/gi, " ");
   const head = visible.match(/<head\b[\s\S]*?<\/head>/i)?.[0] ?? "";
   const body = visible.match(/<body\b[\s\S]*<\/body>/i)?.[0] ?? visible;
-  // Le texte de la page, sans le menu ni le pied de page.
-  const content = body
+  // Le texte de la page : ce qui est dans <main>, sans les menus (<nav>, le
+  // sommaire compris). Les <header> d'une section, dans <main>, sont du texte
+  // de page : un lien posé dans une introduction compte. Sans <main>, le corps
+  // sans l'en-tête ni le pied de page du site.
+  const main = body.match(/<main\b[\s\S]*?<\/main>/i)?.[0];
+  const content = (main ?? body
     .replace(/<footer\b[\s\S]*?<\/footer>/gi, " ")
-    .replace(/<header\b[\s\S]*?<\/header>/gi, " ")
+    .replace(/<header\b[\s\S]*?<\/header>/gi, " "))
     .replace(/<nav\b[\s\S]*?<\/nav>/gi, " ");
 
   const metas = tagsOf(head, "meta");
@@ -195,7 +201,7 @@ function analyse(file) {
     words: plain(content).split(" ").filter(Boolean).length,
     hasToc:
       /\bid=["']sommaire["']|class=["'][^"']*\b(sommaire|toc)\b/i.test(body) ||
-      /<nav\b[^>]*aria-label=["'](sommaire|contents|table of contents|on this page)["']/i.test(body),
+      /<nav\b[^>]*aria-label=["'](sommaire|sur cette page|contents|table of contents|on this page)["']/i.test(body),
     images: tagsOf(body, "img"),
     jsonLd,
     allLinks: anchors(body),
@@ -328,10 +334,12 @@ function main() {
 
     // Données structurées
     const types = new Set();
+    const crumbs = [];
     for (const block of p.jsonLd) {
       let data;
       try { data = JSON.parse(block); } catch (e) { E(`données structurées illisibles (JSON invalide) : ${e.message}`); continue; }
       typesIn(data, types);
+      crumbs.push(...findCrumbs(data));
       for (const art of findArticles(data)) {
         if (!art.datePublished || !art.dateModified) W(`${art["@type"]} sans datePublished ou dateModified`);
         if (art.headline && art.headline.length > 110) W(`headline de ${art.headline.length} caractères (110 max. pour Google)`);
@@ -341,6 +349,24 @@ function main() {
       }
     }
     if (!noindex && !p.jsonLd.length && !isLegal(file)) W("aucune donnée structurée (Article, WebApplication, FAQPage…)");
+
+    // Fil d'Ariane : chaque page sauf l'accueil, chaque étape mène à une page
+    // du site, la dernière est la page elle-même.
+    if (!noindex && !isHome(file) && !crumbs.length)
+      W("pas de fil d'Ariane (BreadcrumbList) dans les données structurées");
+    for (const crumb of crumbs) {
+      const items = [].concat(crumb.itemListElement ?? []);
+      items.forEach((it, i) => {
+        const href = typeof it.item === "string" ? it.item : it.item?.["@id"];
+        if (!it.name) E(`fil d'Ariane : l'étape ${i + 1} n'a pas de nom`);
+        if (it.position !== i + 1) E(`fil d'Ariane : l'étape ${i + 1} porte la position ${it.position}`);
+        if (!href) { if (i < items.length - 1) E(`fil d'Ariane : l'étape ${i + 1} n'a pas d'adresse`); return; }
+        const t = internalTarget(href, p, files);
+        if (!t || t.broken || !t.file) E(`fil d'Ariane : ${href} ne mène à aucune page du site`);
+        else if (t.pathname.endsWith(".html")) E(`fil d'Ariane en .html : ${href}`);
+        else if (i === items.length - 1 && href !== p.url) E(`fil d'Ariane : la dernière étape (${href}) n'est pas la page elle-même (${p.url})`);
+      });
+    }
 
     // Liens sortants
     for (const a of p.allLinks) {
